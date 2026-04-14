@@ -1,0 +1,21 @@
+services:
+  devcontainer:
+    shm_size: '2gb'
+    build:
+      context: ..
+      dockerfile: ./Dockerfile
+      args:
+        UID: ${USER_ID}
+        GID: ${GROUP_ID}
+        RENDER_GID: ${RENDER_GID}
+    working_dir: /workspace/robomimic-to-lerobot
+    command: sleep infinity
+    volumes:
+      - ..:/workspace/robomimic-to-lerobot:cached,Z
+      - ${HOME}/.cache/huggingface:/home/dev/.cache/huggingface:z  # Use cached models/datasets from host.
+    devices:
+      - /dev/dri:/dev/dri
+    environment:
+      - MUJOCO_GL=egl
+      - CLAUDE_CONFIG_DIR=/workspace/robomimic-to-lerobot/.claude
+    network_mode: host

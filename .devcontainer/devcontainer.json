@@ -1,0 +1,15 @@
+{
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "devcontainer",
+    "workspaceFolder": "/workspace/robomimic-to-lerobot",
+    "initializeCommand": ".devcontainer/setup_host.sh",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "charliermarsh.ruff",
+                "ms-python.debugpy",
+                "ms-python.python"
+            ]
+        }
+    }
+}

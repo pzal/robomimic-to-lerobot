@@ -1,0 +1,17 @@
+[project]
+name = "robomimic-to-lerobot"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = [
+    "lerobot>=0.4.4",
+    "python-dotenv>=1.2.2",
+    "robomimic",
+    "robosuite>=1.5",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv.sources]
+robomimic = { git = "https://github.com/sean1295/robomimic.git", rev = "a2837deeb72a54de2401f4f00d1b448c5255b7ca" }
